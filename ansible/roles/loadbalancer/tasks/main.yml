@@ -1,0 +1,15 @@
+---
+- name: Varsayilan Nginx sitesini kaldir
+  file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+
+- name: Load Balancer konfigurasyonunu yukle
+  template:
+    src: nginx-lb.conf.j2
+    dest: /etc/nginx/sites-enabled/loadbalancer.conf
+
+- name: Nginx servisini yeniden baslat
+  service:
+    name: nginx
+    state: restarted

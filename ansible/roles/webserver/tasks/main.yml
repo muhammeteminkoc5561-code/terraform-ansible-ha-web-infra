@@ -1,0 +1,10 @@
+---
+- name: Ozel index.html dosyasini dagit
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+
+- name: Nginx servisini baslat
+  service:
+    name: nginx
+    state: started

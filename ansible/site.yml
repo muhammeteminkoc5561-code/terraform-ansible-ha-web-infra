@@ -1,0 +1,16 @@
+---
+- name: Tum sunuculara temel paketleri kur
+  hosts: all
+  gather_facts: false
+  roles:
+    - common
+
+- name: Backend Web Sunucularini yapilandir
+  hosts: webservers
+  roles:
+    - webserver
+
+- name: Load Balancer (Nginx Reverse Proxy) yapilandir
+  hosts: loadbalancer
+  roles:
+    - loadbalancer
